@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="한미 비서실" />
+<meta name="theme-color" content="#f5efe7" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
+<link rel="icon" type="image/png" href="icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>한미 비서실 · 미미 본부</title>
+<style>
+  :root {
+    --bg: #f5efe7;
+    --card: #fffdf9;
+    --border: #e7ddd0;
+    --brown: #6f4e37;
+    --brown-dark: #4f3524;
+    --pink: #f4b6c2;
+    --pink-soft: #fdeef2;
+    --pink-text: #b84a68;
+    --text: #2e241d;
+    --muted: #7f7065;
+    --green: #22a06b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .app {
+    width: 100%;
+    max-width: 440px;
+    padding: 18px 16px 36px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    border: 2px solid var(--pink);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--pink-text);
+  }
+  .title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .subtitle { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .pill-status {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab span { display: block; font-size: 16px; margin-bottom: 3px; }
+  .tab.active {
+    background: var(--brown);
+    color: #fff;
+    border-color: var(--brown);
+    box-shadow: 0 4px 12px rgba(111,78,55,.22);
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(79,53,36,.04);
+  }
+  .badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--pink-soft);
+    color: var(--pink-text);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero-card h2 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    letter-spacing: -0.3px;
+  }
+  .hero-card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .map-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(79,53,36,.06);
+  }
+  .map-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .map-wrap img {
+    width: 100%;
+    display: block;
+  }
+  .hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 253, 249, 0.94);
+    border: 1px solid rgba(111, 78, 55, 0.18);
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brown-dark);
+    box-shadow: 0 3px 10px rgba(0,0,0,.14);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .hotspot:active, .hotspot.selected {
+    transform: translate(-50%, -50%) scale(1.06);
+    background: var(--pink-soft);
+    border-color: var(--pink);
+    color: var(--pink-text);
+  }
+  .hotspot.boss {
+    background: #4f3524;
+    color: #fff;
+  }
+  .hotspot.boss.selected {
+    background: var(--pink-text);
+    color: #fff;
+  }
+  .map-hint {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 9px 0 3px;
+  }
+  .detail-panel {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    box-shadow: 0 4px 14px rgba(79,53,36,.06);
+  }
+  .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .detail-title { font-size: 15.5px; font-weight: 800; }
+  .detail-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    color: var(--pink-text);
+  }
+  .detail-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .list-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+  }
+  .list-card h3 { margin: 0 0 6px; font-size: 14.5px; }
+  .list-card p, .list-card li { font-size: 12.8px; line-height: 1.5; color: var(--muted); margin: 0; }
+  .list-card ul { margin: 6px 0 0; padding-left: 16px; }
+  .memo-box {
+    width: 100%;
+    min-height: 140px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--card);
+    color: var(--text);
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="avatar">ㅊ</div>
+      <div>
+        <div class="title">한미 비서실</div>
+        <div class="subtitle"><span class="dot"></span>한미 님 전용 · 미미 본부</div>
+      </div>
+    </div>
+    <div class="pill-status"><span class="dot"></span>가동 중</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="map"><span>🗺️</span>오피스 맵</div>
+    <div class="tab" data-tab="meeting"><span>💬</span>회의실</div>
+    <div class="tab" data-tab="work"><span>📋</span>작업실</div>
+    <div class="tab" data-tab="status"><span>📊</span>비서현황</div>
+    <div class="tab" data-tab="memo"><span>📝</span>메모</div>
+  </div>
+
+  <div id="tab-map" class="section active">
+    <div class="hero-card">
+      <div class="badge-top">👑 한미 비서실 본부</div>
+      <h2>한미 님, 5개 파트가 대기 중이에요</h2>
+      <p>방이나 파트 배지를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
+    </div>
+
+    <div class="chips">
+      <div class="chip" id="motionChip">✨ 움직임 ON</div>
+      <div class="chip">🟢 5개 파트 가동</div>
+      <div class="chip">👥 미미 외 5파트</div>
+    </div>
+
+    <div class="map-card">
+      <div class="map-wrap">
+        <img src="map.jpg" alt="한미 비서실 오피스 맵" />
+        <button class="hotspot" style="left: 19%; top: 43%;" data-room="meeting">🏛️ 대회의실</button>
+        <button class="hotspot boss selected" style="left: 52%; top: 32%;" data-room="boss">🎯 지휘실</button>
+        <button class="hotspot" style="left: 25%; top: 59%;" data-room="campaign">🎁 체험단·수익화</button>
+        <button class="hotspot" style="left: 53%; top: 52%;" data-room="blog">✈️ 블로그·CPA</button>
+        <button class="hotspot" style="left: 77%; top: 50%;" data-room="cafe">☕ 비망록 카페</button>
+        <button class="hotspot" style="left: 34%; top: 78%;" data-room="family">🧸 가정·육아</button>
+        <button class="hotspot" style="left: 60%; top: 73%;" data-room="shopping">🛒 쇼핑·생활</button>
+        <button class="hotspot" style="left: 84%; top: 79%;" data-room="lounge">🛋️ 라운지</button>
+      </div>
+      <div class="map-hint">각 파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-head">
+        <div class="detail-title" id="detailTitle">🎯 지휘실 · 미미 본부</div>
+        <div class="detail-tag" id="detailTag">총괄 대기</div>
+      </div>
+      <ul class="detail-list" id="detailList">
+        <li><b>오늘 핵심 마감</b>: 내일(11/29) 비블랑 블로그+클립 제출, 월요일(11/30) 레뷰 4건</li>
+        <li><b>오늘 완료</b>: 쿠팡 리뷰 10건(+1,340점), 원더스페이스 2건·알레·크로하우스 클립 신청, 팸퍼스 1:1 문의</li>
+        <li><b>실시간 대기</b>: 부산 산후마사지(매시), 유축기(매시), 에스테틱(10시), 키즈(11시), CPA(14시)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tab-meeting" class="section">
+    <div class="list-card">
+      <h3>🏛️ 대회의실 · 한미 님 결정 대기</h3>
+      <ul>
+        <li><b>쿠팡체험단 래빗풋 부츠(핑크, 165)</b> — 실물 사진 주실지, 사진 없이 쓸지 대기</li>
+        <li><b>제왕절개 3회차·스파이널 마취 릴스</b> — 초안 4종 중 선택 대기</li>
+        <li><b>비망록 4대보험 가입기간(180일)</b> — 출산전후휴가·육아휴직 확인 대기</li>
+        <li><b>콩알주부 인스타</b> — 연핑크 프로필·소개글 세팅 완료, 다음 스텝 대기</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tab-work" class="section">
+    <div class="list-card">
+      <h3>📋 오늘 처리 완료 (11/28)</h3>
+      <ul>
+        <li>쿠팡 구매평 10건 작성 (잔여 826건 · 19,195점)</li>
+        <li>삼성카드 쇼핑 팸퍼스 미수령 1:1 문의 접수 (월요일 답변 예정)</li>
+        <li>디너의여왕 원더스페이스 부산명지점(블로그·클립), 크로하우스(클립) 신청</li>
+        <li>리뷰노트 알레 pastrychefstable 신청 &amp; 배송형 육아 35건 리스트업</li>
+        <li>세시간전 여행 CPA · 부산 아르떼뮤지엄 원고 전달</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tab-status" class="section">
+    <div class="list-card">
+      <h3>📊 가동 중인 자동 스케줄 (7개)</h3>
+      <ul>
+        <li><b>06:00</b> 매일 쿠팡 리뷰 10건 작성</li>
+        <li><b>07:00</b> 평일 첫째·둘째 원 식단·활동 알림 + 아침 브리핑</li>
+        <li><b>10:00</b> 부산 에스테틱·피부·바디관리 체험단 알림</li>
+        <li><b>11:00</b> 경남·부산 키즈 체험단 알림</li>
+        <li><b>14:00</b> 여행 블로그 세시간전 CPA 포스팅 (ggoooma_jb)</li>
+        <li><b>매시간</b> 부산 산후마사지 &amp; 유축기 체험단 실시간 모니터링</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tab-memo" class="section">
+    <div class="list-card">
+      <h3>📝 대표님 메모장</h3>
+      <p style="margin-bottom:8px;">떠오르는 아이디어나 챙길 일을 적어 두세요 (이 기기에 자동 저장됩니다).</p>
+      <textarea class="memo-box" id="memoInput" placeholder="예: 다음 주 유치원 주간계획안 사진 찍어 보내기..."></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  const rooms = {
+    boss: {
+      title: "🎯 지휘실 · 미미 본부",
+      tag: "총괄 대기",
+      items: [
+        "<b>오늘 핵심 마감</b>: 내일(11/29) 비블랑 블로그+클립 제출, 월요일(11/30) 레뷰 4건",
+        "<b>오늘 완료</b>: 쿠팡 리뷰 10건(+1,340점), 알레·크로하우스·원더스페이스 신청, 팸퍼스 1:1 문의",
+        "<b>실시간 대기</b>: 산후마사지(매시), 유축기(매시), 에스테틱(10시), 키즈(11시), CPA(14시)"
+      ]
+    },
+    meeting: {
+      title: "🏛️ 대회의실 · 결정 대기",
+      tag: "안건 4건",
+      items: [
+        "<b>제왕절개 3회차 릴스</b>: 초안 4종 선택 대기",
+        "<b>쿠팡 부츠 리뷰</b>: 래빗풋 165 실물 사진 여부 대기",
+        "<b>유치원·어린이집</b>: 11/30~ 주간놀이계획안·12월 식단표 사진 대기"
+      ]
+    },
+    campaign: {
+      title: "🎁 체험단·수익화실",
+      tag: "토끼 팀장",
+      items: [
+        "<b>내일(11/29) 마감</b>: 브랜드커넥트 [비블랑] 블로그+클립 제출 (원고 전달 완료)",
+        "<b>월요일(11/30) 마감</b>: 레뷰 숨고·솜씨당·블루샥·금성침대 좌천점",
+        "<b>발표 대기</b>: 알레(11/29), 원더스페이스·크로하우스(12/02), 아더피츠(12/03)"
+      ]
+    },
+    blog: {
+      title: "✈️ 블로그·CPA실",
+      tag: "곰돌 팀장",
+      items: [
+        "<b>오늘 원고</b>: 부산 영도 아르떼뮤지엄 크리스마스 특별전 (https://3ha.in/r/971881)",
+        "<b>정기 발행</b>: ggoooma_jb 매일 오후 2시 세시간전 CPA 원고 전달",
+        "<b>포인트 적립</b>: 쿠팡 구매평 잔여 826건 (오늘 19,195점 달성)"
+      ]
+    },
+    cafe: {
+      title: "☕ 비망록 카페실",
+      tag: "냥이 팀장",
+      items: [
+        "<b>체험단 모집</b>: 네이버폼 게시 중 (https://naver.me/GvWRN5g9)",
+        "<b>인사·급여</b>: 비망록 4대보험 180일 확인 후 출산전후휴가·육아휴직 진행 예정",
+        "<b>스레드 홍보</b>: 현재 일시정지 상태 (원하시면 언제든 재가동)"
+      ]
+    },
+    family: {
+      title: "🧸 가정·육아실",
+      tag: "댕댕 팀장",
+      items: [
+        "<b>셋째 출산 케어</b>: 부산 산후마사지 &amp; 유축기 체험단 매시간 감시 중",
+        "<b>첫째·둘째</b>: 평일 오전 7시 원 식단·활동 브리핑",
+        "<b>키즈 체험단</b>: 매일 오전 11시 경남·부산 신규 공고 알림"
+      ]
+    },
+    shopping: {
+      title: "🛒 쇼핑·생활관리실",
+      tag: "병아리 팀장",
+      items: [
+        "<b>삼성카드 쇼핑</b>: 팸퍼스 미수령 1:1 문의 접수 완료 (평일 운영시간 기준 월요일 답변 대기)",
+        "<b>일정 알림</b>: 11/30(월) 08:55 동백전 할인쿠폰 · 12/02(수) 09:00 입화산 추첨"
+      ]
+    },
+    lounge: {
+      title: "🛋️ 라운지 · 휴식 공간",
+      tag: "콩알주부",
+      items: [
+        "<b>새 인스타 계정</b>: '콩알주부' 시그니처 컬러 연핑크 프로필·소개글 준비 완료",
+        "<b>육아 휴식</b>: 산후 조리하시는 동안 번거로운 조회·신청은 미미가 다 맡아 둘게요"
+      ]
+    }
+  };
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".hotspot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".hotspot").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      const r = rooms[btn.dataset.room];
+      document.getElementById("detailTitle").textContent = r.title;
+      document.getElementById("detailTag").textContent = r.tag;
+      document.getElementById("detailList").innerHTML = r.items.map(i => `<li>${i}</li>`).join("");
+    });
+  });
+
+  const motionChip = document.getElementById("motionChip");
+  let motionOn = true;
+  motionChip.addEventListener("click", () => {
+    motionOn = !motionOn;
+    motionChip.textContent = motionOn ? "✨ 움직임 ON" : "💤 움직임 OFF";
+  });
+
+  const memo = document.getElementById("memoInput");
+  memo.value = localStorage.getItem("hanmi_office_memo") || "";
+  memo.addEventListener("input", () => localStorage.setItem("hanmi_office_memo", memo.value));
+</script>
+</body>
+</html>
